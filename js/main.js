@@ -36,6 +36,7 @@ function measure() {
   stops = [...document.querySelectorAll('[data-round]')].map(e => { const r = e.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height }; });
 }
 function targetD() {
+  if (!stops.length) return 20; // onglet ouvert en arrière-plan : pas encore de taille
   let y = scrollY, i = 0; while (i < stops.length - 1 && y >= stops[i + 1].top) i++;
   const p = clamp((y - stops[i].top) / stops[i].h, 0, 1);
   return i === 0 ? mix(20, START, Math.pow(p, 1.2)) : worldStart(i) + p * LEN * (i === stops.length - 1 ? .9 : 1);
@@ -153,7 +154,7 @@ function heroLetters() {
 }
 let last = performance.now(), curW = -1;
 function frame(now) {
-  requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000); last = now; if (dt <= 0) return;
+  requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000); last = now; if (dt <= 0) return; if (!stops.length) { measure(); if (!stops.length) return; }
   const seasonEnd = $('#saison').getBoundingClientRect().bottom; $('#strip').hidden = !drive && seasonEnd < innerHeight * .6; if (!drive && seasonEnd < -20) return;
   if (drive) physics(dt);
   else { const t = targetD(), old = st.d; st.d += (t - st.d) * (1 - Math.exp(-dt * (calmMotion ? 60 : 6))); if (Math.abs(t - st.d) < .01) st.d = t;
