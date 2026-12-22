@@ -1,38 +1,26 @@
-# WRC 2026 en 3D
+# Puma Rally1, WRC 2026
 
-La saison 2026 du championnat du monde des rallyes sur une seule route en 3D : on traverse les 13 rallyes au scroll, puis on prend le volant.
+Page d'accueil interactive autour de la Ford Puma Rally1 : zones de la voiture à explorer, chiffres clés, saison 2026, équipages Ford et calendrier 2027.
 
 **Voir le site : https://jeanvand-ops.github.io/wrc-2026/**
 
-## Conduire
-
-| Action | Clavier | Téléphone |
-| --- | --- | --- |
-| Accélérer | flèche haut ou Z | automatique |
-| Tourner | flèches gauche et droite, ou Q et D | côtés de l'écran |
-| Freiner | espace, flèche bas ou S | bouton Frein |
-| Recommencer | R | |
-| Quitter | Échap | bouton Quitter |
-
-Le meilleur chrono de chaque rallye est gardé dans le navigateur.
-
 ## Modifier
 
-Aucune installation : ce sont des fichiers HTML, CSS et JavaScript. On peut tout éditer depuis GitHub, le site se met à jour en une ou deux minutes.
+Aucune installation, tout s'édite depuis GitHub.
 
-- `js/data.js` : textes, résultats, couleurs, végétation et cadrage caméra de chaque rallye
-- `js/track.js` : tracé de la route, relief et notes du copilote
-- `js/scene.js` : décor, voiture et lettres en 3D
-- `js/main.js` : scroll, caméra et conduite
-- `js/page.js` : sections de la page
-- `css/style.css` : mise en page
+- `index.html` : textes de l'accueil et chiffres clés
+- `js/data.js` : points sur la voiture, rallyes, équipages, calendrier
+- `js/site.js` : interactions
+- `css/style.css` : couleurs (en haut du fichier) et mise en page
+- `img/` : la voiture détourée, en quatre teintes
 
-Pour le tester sur un ordinateur, il faut un petit serveur local (`python3 -m http.server`), car les modules JavaScript ne s'ouvrent pas en double-cliquant sur le fichier.
+## Autres versions
 
-## Sources
+- branche `version-jeu` : la route en 3D avec conduite
+- branche `version-rouge` : la piste rouge avec le pilote en 3D
 
-Résultats : [Wikipedia](https://en.wikipedia.org/wiki/2026_World_Rally_Championship), [Toyota UK](https://mag.toyota.co.uk/wrc-2026-result), [Racer](https://racer.com/2026/10/04/last-gasp-solberg-error-gives-evans-wrc-title-in-dramatic-rally-sardinia-finale), [Autosport](https://www.autosport.com/wrc/results/2026/rally-chile-665422/).
-Saison 2027 : [calendrier](https://autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961), [équipages Toyota](https://www.autosport.com/wrc/news/toyota-announces-wrc-2027-line-up-with-rovanpera-and-tanak-returning/10871125/), [règlement](https://au.motorsport.com/wrc/news/fia-reveals-final-details-of-wrc-2027-regulations/10783895/).
+## Droits
 
-Site de fan, sans lien avec la FIA, WRC Promoter ou les constructeurs. Voiture, décors et tracés inventés.
-Three.js (MIT), polices Anybody et Hanken Grotesk (OFL).
+Site de fan, sans lien avec Ford, M-Sport, la FIA, WRC Promoter ni les marques visibles sur la voiture. La photo de la voiture vient d'un visuel existant et n'est pas libre de droits. Police Archivo (OFL).
+
+Sources : [Puma Rally1](https://en.wikipedia.org/wiki/Ford_Puma_Rally1), [saison 2026](https://en.wikipedia.org/wiki/2026_World_Rally_Championship), [Toyota UK](https://mag.toyota.co.uk/wrc-2026-result), [Ford Racing](https://www.fordracing.com/articles/enthusiasts/media-room/2026/12/wrc-ford-racing-drivers-2027), [Speedcafe](https://speedcafe.com/wrc-news-2026-world-rally-championship-ford-m-sport-driver-line-up-2027-details/), [Autosport](https://autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961).

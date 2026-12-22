@@ -3,62 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WRC 2026 en 3D</title>
-<meta name="description" content="La saison 2026 du championnat du monde des rallyes en 3D : 13 rallyes à traverser au scroll, puis au volant.">
-<meta property="og:title" content="WRC 2026 en 3D">
-<meta property="og:description" content="13 rallyes à traverser au scroll, puis au volant.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc21a'/%3E%3Cpath d='M10 28V18Q10 9 19 9' fill='none' stroke='%2347235c' stroke-width='6'/%3E%3Cpath d='M18 2L29 9L18 16Z' fill='%2347235c'/%3E%3C/svg%3E">
+<title>Puma Rally1, WRC 2026</title>
+<meta name="description" content="La Ford Puma Rally1 en détail, la saison WRC 2026 et le retour de Ford en 2027.">
+<meta property="og:title" content="Puma Rally1, WRC 2026"><meta property="og:description" content="La voiture en détail, la saison 2026 et le retour de Ford en 2027.">
+<meta property="og:image" content="https://jeanvand-ops.github.io/wrc-2026/img/partage.jpg">
+<meta name="theme-color" content="#1a35ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v22a10 10 0 0 1-10 10H0z' fill='%231a35ff'/%3E%3Cpath d='M7 8h6v16H7zM17 8h8v5h-8zM17 19h8v5h-8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<!--body-->
-<canvas id="scene" aria-hidden="true"></canvas>
-<header id="nav">
-  <a class="mark" href="#depart" data-go="0">WRC 2026</a>
-  <nav aria-label="Menu"><a href="#classement">Classement</a><a href="#notes">Notes</a><a href="#suite">2027</a></nav>
-  <button data-drive="1" id="nav-drive">Prendre le volant</button>
-</header>
-<main>
-  <div id="saison">
-    <section data-round="0" id="depart"><div class="hold">
-      <div class="intro"><h1>Treize rallyes, une seule route</h1><p>La saison 2026 du championnat du monde des rallyes. Descends la page pour rouler.</p></div>
-    </div></section>
-    <div id="rounds"></div>
-  </div>
-  <section class="band" id="classement"><div class="in">
-    <h2>Le titre pour cinq points</h2>
-    <p class="lead">Trois Toyota encore en course au départ de la Sardaigne. Elfyn Evans est champion du monde avec deux victoires, Oliver Solberg et Sami Pajari en ont trois chacun.</p>
-    <ol id="table"></ol>
-    <p class="note">Classement final des pilotes, dix premiers. Les noms de rallyes sont les victoires de chacun. Chez les constructeurs, Toyota est champion avec 662 points, Hyundai en marque 440 et M-Sport Ford 168.</p>
-  </div></section>
-  <section class="band" id="notes"><div class="in two">
-    <div><h2>Parle comme un copilote</h2>
-      <p class="lead">Le pilote ne connaît pas la route par cœur : le copilote lui lit chaque virage. Une direction, un chiffre. Chaque équipage a son code, celui-ci va de 1, le plus serré, à 6, le plus rapide.</p>
-      <div class="dir" role="group" aria-label="Direction"><button id="left">Gauche</button><button id="right">Droite</button></div>
-      <label for="grade">Vitesse du virage</label><input id="grade" type="range" min="1" max="6" step="1" value="3">
-      <div class="ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-      <button id="speak">Écouter la note</button></div>
-    <figure><svg id="bend" viewBox="-100 -122 200 130" role="img" aria-labelledby="call"></svg><figcaption aria-live="polite"><strong id="call"></strong><span id="mean"></span></figcaption></figure>
-  </div></section>
-  <section class="band" id="suite"><div class="in">
-    <h2>2027, tout change</h2>
-    <div class="big"><p><strong>15</strong>rallyes, un record. Les États-Unis et l’Écosse arrivent, l’Italie passe à Rome, le Portugal sort du calendrier.</p><p><strong>345 000 €</strong>maximum par voiture, avec 300 chevaux. La génération 2026 a couru pour la dernière fois en Sardaigne.</p><p><strong>6</strong>Toyota engagées. La Celica revient pour Evans, Solberg et Pajari. Tänak, Katsuta et Rovanperä prennent la GR Yaris.</p></div>
-    <p class="note">Reprise le 21 janvier 2027 au Monte-Carlo.</p>
-    <button data-drive="13">Refaire la dernière spéciale</button>
-  </div></section>
-  <footer class="band"><div class="in"><p>Site de fan, sans lien avec la FIA, WRC Promoter ou les constructeurs. La voiture, les décors et les tracés sont inventés, les résultats sont réels.</p><p>Sources : <a href="https://en.wikipedia.org/wiki/2026_World_Rally_Championship">Wikipedia</a>, <a href="https://mag.toyota.co.uk/wrc-2026-result">Toyota UK</a>, <a href="https://racer.com/2026/10/04/last-gasp-solberg-error-gives-evans-wrc-title-in-dramatic-rally-sardinia-finale">Racer</a>, <a href="https://www.autosport.com/wrc/results/2026/rally-chile-665422/">Autosport</a>.</p></div></footer>
-</main>
-<nav id="strip" aria-label="Les 13 rallyes"></nav>
-<div id="hud" hidden>
-  <div class="hud-top"><div><p id="hud-name"></p><p id="hud-time">0.0</p></div><div class="hud-btns"><button id="sound" aria-pressed="true">Son activé</button><button id="hud-quit">Quitter</button></div></div>
-  <div class="hud-prog"><i id="hud-bar"></i></div>
-  <div id="note" hidden><div id="note-arrow"></div><div><p id="note-text"></p><p id="note-dist"></p></div></div>
-  <p id="count" aria-live="assertive"></p>
-  <p class="speed"><span id="hud-speed">0</span> km/h</p><p id="hud-help"></p>
-  <div class="pads"><button data-touch="l" aria-label="Tourner à gauche"></button><button data-touch="b" aria-label="Freiner">Frein</button><button data-touch="r" aria-label="Tourner à droite"></button></div>
-  <div id="result" role="dialog" aria-label="Résultat" hidden><p>Arrivée</p><p id="res-time"></p><p id="res-note"></p><p id="res-top"></p><div><button id="again">Recommencer</button><button id="next">Rallye suivant</button><button id="back">Revenir à la saison</button></div></div>
+<div class="cadre">
+<section class="scene" id="voiture">
+  <header><a class="marque" href="#voiture"><b>WRC 26</b><span>Centre<br>de la voiture</span></a>
+    <nav aria-label="Menu"><a href="#voiture" aria-current="true">Voiture</a><a href="#saison">Saison 2026</a><a href="#equipages">Équipages</a><a href="#calendrier">Calendrier 2027</a></nav>
+    <button class="rond" id="plus" aria-expanded="false" aria-controls="infos" aria-label="À propos de ce site"><svg viewBox="0 0 20 20"><path d="M10 9v5M10 5.6v.1"/><circle cx="10" cy="10" r="8"/></svg></button></header>
+  <div id="infos" hidden><p>Site de fan, sans lien avec Ford, M-Sport, la FIA, WRC Promoter ni les marques visibles sur la voiture.</p></div>
+
+  <div class="titre"><h1>Puma<br>Rally1</h1><p>M-Sport Ford, 2022 à 2026<br>Voiture n° 13, Munster et Louka</p></div>
+
+  <div class="menu" role="group" aria-label="Zones de la voiture" id="menu"></div>
+
+  <aside class="carte-info"><h2>Dernière saison</h2><p>La Fiesta remplace la Puma en 2027.</p><a href="#equipages">Voir les équipages</a></aside>
+
+  <div class="piste"><div class="auto" id="auto"><img id="puma" src="img/puma-bleu.webp" width="1959" height="1177" alt="Ford Puma Rally1 bleu nuit, vue de trois quarts avant" fetchpriority="high"><div id="points"></div></div></div>
+
+  <div class="bas"><div class="bas-tete"><h2>En chiffres</h2><div class="teintes" role="group" aria-label="Teinte d’essai"><span>Teintes d’essai</span><div id="teintes"></div></div></div>
+    <div class="rang"><div class="fleches"><button class="rond" id="av" aria-label="Chiffres suivants"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button><button class="rond" id="ar" aria-label="Chiffres précédents"><svg viewBox="0 0 20 20"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></button></div>
+    <ul id="chiffres" tabindex="0" aria-label="Chiffres clés">
+      <li><span>Puissance</span><b>386 <small>ch</small></b><em>1.6 turbo</em></li>
+      <li><span>Première course</span><b>2022</b><em>Victoire de Loeb au Monte-Carlo</em></li>
+      <li><span>Victoires</span><b>3</b><em>Loeb une fois, Tänak deux fois</em></li>
+      <li><span>Boîte</span><b>5 <small>rapports</small></b><em>Quatre roues motrices</em></li>
+      <li><span>Empattement</span><b>2,60 <small>m</small></b><em>Châssis tubulaire</em></li>
+      <li><span>Saison 2026</span><b>168 <small>pts</small></b><em>Au championnat constructeurs</em></li>
+    </ul></div></div>
+</section>
+
+<section class="bande" id="saison"><div class="tete"><h2>Saison 2026</h2><p>Treize rallyes. Toyota en gagne douze, Hyundai un, Ford aucun. Elfyn Evans est champion du monde pour cinq points.</p></div><div id="liste"></div></section>
+
+<section class="bande bleu" id="equipages"><div class="tete"><h2>Ford repart en 2027</h2><p>Cinq équipages, une nouvelle Fiesta et une première course au Monte-Carlo, le 21 janvier. L’équipe redevient officielle en 2028.</p></div><ul id="gens"></ul></section>
+
+<section class="bande" id="calendrier"><div class="tete"><h2>Calendrier 2027</h2><p>Quinze rallyes, un record. Les États-Unis et l’Écosse arrivent, le Portugal sort.</p></div><ol id="cal"></ol></section>
+
+<footer class="bande"><p>Site de fan, sans lien avec Ford, M-Sport, la FIA, WRC Promoter ni les marques visibles sur la voiture.</p><p>Sources : <a href="https://en.wikipedia.org/wiki/Ford_Puma_Rally1">Wikipedia, Puma Rally1</a>, <a href="https://en.wikipedia.org/wiki/2026_World_Rally_Championship">Wikipedia, saison 2026</a>, <a href="https://mag.toyota.co.uk/wrc-2026-result">Toyota UK</a>, <a href="https://www.fordracing.com/articles/enthusiasts/media-room/2026/12/wrc-ford-racing-drivers-2027">Ford Racing</a>, <a href="https://speedcafe.com/wrc-news-2026-world-rally-championship-ford-m-sport-driver-line-up-2027-details/">Speedcafe</a>, <a href="https://autosport.com/wrc/news/wrc-expands-2027-calendar-to-15-rounds-as-usa-uk-return/10862961">Autosport</a>.</p></footer>
 </div>
-<!--/body-->
-<script type="module" src="js/main.js?v=2"></script>
+<script src="js/data.js"></script><script src="js/site.js"></script>
 </body>
 </html>
