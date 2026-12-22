@@ -137,10 +137,10 @@ function cameraMove(dt, W) {
     const e = .13; if (t < e && W) { const B = WORLDS[W - 1].cam, k = .5 + .5 * smooth(0, e, t); c = A.map((v, i) => mix(B[i], v, k)); } else if (t > 1 - e && W < WORLDS.length - 1) { const B = WORLDS[W + 1].cam, k = .5 * smooth(1 - e, 1, t); c = A.map((v, i) => mix(v, B[i], k)); }
   }
   const h = drive ? st.h * .55 + headingAt(st.d + 14) * .45 : headingAt(st.d + 5), C = Math.cos(h), N = Math.sin(h), px = S.car.position.x, pz = S.car.position.z;
-  const far = wide || drive ? 1 : 1.35, sx = c[0] * far, bk = c[2] * far;
+  const far = wide || drive ? 1 : 1.35, sx = c[0] * (wide || drive || W ? far : .5), bk = c[2] * far;
   tmp.set(px + C * sx - N * bk, 0, pz + N * sx + C * bk); const td = -tmp.z, gnd = groundY(td, tmp.x - roadX(td)); tmp.y = Math.max((drive ? mix(roadY(st.d), st.y, .4) : st.y) + c[1] * far, gnd + 1);
   const k = camReady ? 1 - Math.exp(-dt * (drive ? 11 : 14)) : 1; camP.lerp(tmp, k); camP.y = Math.max(camP.y, groundY(-camP.z, camP.x - roadX(-camP.z)) + .8);
-  const ls = wide || drive || W ? c[3] : 4; tmp.set(px + C * ls + N * c[5], st.y + c[4], pz + N * ls - C * c[5]); camL.lerp(tmp, camReady ? 1 - Math.exp(-dt * 16) : 1); camReady = true;
+  const ls = wide || drive || W ? c[3] : .4; tmp.set(px + C * ls + N * c[5], st.y + c[4], pz + N * ls - C * c[5]); camL.lerp(tmp, camReady ? 1 - Math.exp(-dt * 16) : 1); camReady = true;
   camera.position.copy(camP); shake *= Math.exp(-dt * 5); if (!calmMotion && shake > .01) camera.position.add(tmp.set((Math.random() - .5) * shake, (Math.random() - .5) * shake, 0)); camera.lookAt(camL);
   const w = innerWidth, H = innerHeight; camera.fov = c[6] * (camera.aspect < 1 ? (W === 0 && !drive ? 1.45 : 1.22) : 1);
   if (drive) camera.setViewOffset(w, H, 0, wide || drive ? 0 : H * .06, w, H); else wide ? camera.setViewOffset(w, H, -w * .15, 0, w, H) : camera.setViewOffset(w, H, 0, H * .2, w, H);
